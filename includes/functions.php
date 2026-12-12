@@ -141,3 +141,29 @@ function flash_get(): ?string {
     unset($_SESSION['flash']);
     return $msg;
 }
+
+function shipping_fee(int $subtotal): int {
+    return $subtotal >= 500000 ? 0 : 30000;
+}
+
+function payment_methods(): array {
+    return [
+        'cod'  => 'Thanh toán khi nhận hàng (COD)',
+        'bank' => 'Chuyển khoản ngân hàng',
+    ];
+}
+
+function order_status_label(string $status): string {
+    return [
+        'pending'    => 'Chờ xác nhận',
+        'processing' => 'Đang xử lý',
+        'shipping'   => 'Đang giao',
+        'done'       => 'Hoàn thành',
+        'cancelled'  => 'Đã hủy',
+    ][$status] ?? $status;
+}
+
+
+function generate_order_code(): string {
+    return 'DH' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
+}
